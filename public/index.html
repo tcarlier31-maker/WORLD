@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio des agents IA</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">🏢 <strong>Studio des agents IA</strong></div>
+    <div id="clock" class="pill">—</div>
+    <div id="brain" class="pill muted">—</div>
+    <div id="cost" class="pill muted" title="Décisions, réflexions et coût estimé de l'API">—</div>
+    <div class="spacer"></div>
+    <button id="btn-pause" title="Pause / reprise (espace)">⏸</button>
+    <select id="speed" title="Vitesse du temps">
+      <option value="0.5">x0.5</option>
+      <option value="1" selected>x1</option>
+      <option value="2">x2</option>
+      <option value="4">x4</option>
+    </select>
+    <button id="btn-mission">＋ Mission</button>
+  </header>
+
+  <main>
+    <div id="stage">
+      <canvas id="game"></canvas>
+      <div id="hint">Glisser pour se déplacer · molette pour zoomer · cliquer sur un agent pour lire ses pensées</div>
+      <form id="announce">
+        <input id="announce-text" maxlength="400" placeholder="Parler à toute l'équipe (vous êtes « le client »)…" autocomplete="off" />
+        <button>Envoyer</button>
+      </form>
+    </div>
+
+    <aside id="side">
+      <div id="roster"></div>
+      <nav id="tabs">
+        <button data-tab="agent" class="active">Agent</button>
+        <button data-tab="missions">Missions</button>
+        <button data-tab="journal">Journal</button>
+        <button data-tab="board">Tableau</button>
+      </nav>
+      <section id="tab-agent" class="tab active"><p class="muted">Cliquez sur un agent pour voir ce qu'il pense.</p></section>
+      <section id="tab-missions" class="tab"></section>
+      <section id="tab-journal" class="tab"></section>
+      <section id="tab-board" class="tab"></section>
+    </aside>
+  </main>
+
+  <dialog id="mission-dialog">
+    <form method="dialog" id="mission-form">
+      <h3>Confier une mission à l'équipe</h3>
+      <label>Nom<input name="title" maxlength="60" required placeholder="ex. Guide du télétravail serein" /></label>
+      <label>Brief<textarea name="brief" rows="5" maxlength="800" placeholder="Ce que vous attendez, les livrables, le ton…"></textarea></label>
+      <menu><button value="cancel" formnovalidate>Annuler</button><button value="ok" class="primary">Confier</button></menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
